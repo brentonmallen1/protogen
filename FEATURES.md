@@ -13,63 +13,68 @@ This document tracks the implementation status of all features across rollout ph
 - [x] Backend tests for core endpoints (18 tests)
 
 ## Phase 2: Background Removal
-- [ ] RMBG-1.4 service integration
-- [ ] Auto-mask on upload (job queue)
-- [ ] Mask preview endpoint
-- [ ] Mask editor UI (brush tool)
-- [ ] Mask editor UI (eraser tool)
-- [ ] Mask editor UI (brush size control)
-- [ ] Mask editor UI (bounding box crop)
-- [ ] Manual mask save endpoint
+- [x] RMBG-1.4 service integration
+- [x] User-triggered background removal (via mask editor)
+- [x] Job queue implementation (SQLite-backed)
+- [x] Worker executor (single-threaded GPU)
+- [x] Mask preview endpoint
+- [x] Mask editor UI (brush tool)
+- [x] Mask editor UI (eraser tool)
+- [x] Mask editor UI (brush size control)
+- [x] Mask editor UI (bounding box crop)
+- [x] Manual mask save endpoint
+- [x] Jobs API for status polling
 
 ## Phase 3: Mesh Generation
-- [ ] Hunyuan3D-Shape-v2-1 service wrapper
-- [ ] Job queue implementation (SQLite-backed)
-- [ ] Worker executor (single-threaded GPU)
-- [ ] WebSocket manager for progress updates
-- [ ] Job progress UI component
-- [ ] Basic mesh storage
+- [x] Hunyuan3D-Shape-v2-1 service wrapper
+- [x] WebSocket manager for progress updates
+- [x] Job progress UI component
+- [x] Basic mesh storage
 
 ## Phase 4: 3D Viewer
-- [ ] Three.js viewer component
-- [ ] Orbit/pan/zoom controls
-- [ ] Wireframe toggle
-- [ ] Normals visualization
-- [ ] Bounding box display
-- [ ] Scale indicator (for CNC/printing)
+- [x] Three.js viewer component
+- [x] Orbit/pan/zoom controls
+- [x] Wireframe toggle
+- [x] Normals visualization
+- [x] Bounding box display
+- [x] Scale indicator (for CNC/printing)
 
 ## Phase 5: Validation
-- [ ] trimesh integration
-- [ ] pymeshlab integration
-- [ ] Watertightness check
-- [ ] Manifoldness check
-- [ ] Self-intersection check
-- [ ] Face normals consistency check
-- [ ] Triangle count check
-- [ ] Minimum wall thickness heuristic
-- [ ] Validation result storage
-- [ ] ValidationPanel UI
-- [ ] Pass/fail badges
+- [x] trimesh integration
+- [x] pymeshlab integration
+- [x] Watertightness check
+- [x] Manifoldness check
+- [x] Self-intersection check
+- [x] Face normals consistency check
+- [x] Triangle count check
+- [x] Minimum wall thickness heuristic
+- [x] Validation result storage
+- [x] ValidationPanel UI
+- [x] Pass/fail badges
 
 ## Phase 6: Repair Pipeline
-- [ ] Remove non-manifold edges
-- [ ] Fill holes
-- [ ] Isotropic remesh
-- [ ] Decimate
-- [ ] Enforce scale
-- [ ] Optional voxel remesh
-- [ ] Mesh versioning (save before repair)
-- [ ] Undo functionality
-- [ ] Redo functionality
-- [ ] RepairControls UI
-- [ ] Version history display
+- [x] Remove non-manifold geometry
+- [x] Fill holes
+- [x] Fix normals
+- [x] Isotropic remesh (requires pymeshlab)
+- [x] Decimate
+- [x] Enforce scale
+- [x] Voxel remesh (requires pymeshlab)
+- [x] Mesh versioning (save before repair)
+- [x] Undo functionality
+- [x] Redo functionality
+- [x] RepairControls UI
+- [x] Version history display
 
 ## Phase 7: Export
-- [ ] STL export
-- [ ] OBJ export
-- [ ] GLB export
-- [ ] Unit selection (mm/in)
-- [ ] Scale normalization
+- [x] STL export
+- [x] OBJ export
+- [x] GLB export
+- [x] 3MF export
+- [x] Unit selection (mm/in)
+- [x] Scale normalization
+- [x] Export preview modal (format, units, scale, file size estimate)
+- [x] Smart filenames ({project}-{image}-{version}.{ext})
 
 ## Phase 8: Presets
 - [ ] System preset: 3D Print (FDM)
@@ -81,11 +86,20 @@ This document tracks the implementation status of all features across rollout ph
 - [ ] Preset selection in generation flow
 
 ## Phase 9: Image Generation
-- [ ] SDXL service integration
-- [ ] NewProjectModal with prompt input
-- [ ] Generate image within project
-- [ ] Generated image management
-- [ ] Progress tracking for image generation
+- [x] SDXL service integration
+- [x] Configurable model list via IMAGE_MODELS env var
+- [x] Default models: SDXL + Flux Klein 4B (16GB VRAM friendly)
+- [x] Model selection dropdown in settings
+- [x] Lazy model loading with download progress notification
+- [x] AddImageModal with upload/generate tabs
+- [x] Generate image within project (512x512 for mesh gen)
+- [x] Generated image management (prompt, params stored)
+- [x] Progress tracking for image generation
+- [x] ImageInfoModal for viewing image metadata
+- [x] ImageGenerationConfigModal for settings
+- [x] App-level default system prompt (configurable)
+- [x] Project-level prompt override
+- [x] System prompt UI with source indication
 
 ## Phase 10: Advanced Features
 - [ ] Mesh comparison (2-way split view)
@@ -93,6 +107,7 @@ This document tracks the implementation status of all features across rollout ph
 - [ ] Scale editor
 - [ ] Cross-section slicer
 - [ ] Cross-section plane controls
+- [x] Multi-view mesh generation (2-4 images from different angles)
 - [ ] Input image weighting
 
 ## Phase 11: Polish
@@ -101,7 +116,9 @@ This document tracks the implementation status of all features across rollout ph
 - [ ] Empty states
 - [ ] Mobile-responsive layout
 - [ ] Keyboard shortcuts
-- [ ] Toast notifications
+- [x] Toast notifications
+- [x] Global job queue indicator (header)
+- [x] Job cancellation
 
 ---
 
@@ -110,7 +127,16 @@ This document tracks the implementation status of all features across rollout ph
 - [ ] Not started
 - [~] In progress (update to [x] when done)
 
+## Backlog (User Feedback)
+- [x] Generation config modal (steps, guidance scale, etc.)
+- [x] Unit conversion toggle (mm ↔ inches)
+- [x] Mesh stats display (polygon count, vertices)
+- [x] Fullscreen viewer modal (100% viewport)
+- [x] Delete mesh versions
+- [x] Image preprocessing preview (512x512 with border padding control)
+
 ## Notes
 - Update this file after completing each feature
 - Reference this file in PRs to track progress
-- Last updated: 2026-05-03 (Phase 1 complete)
+- Hunyuan3D preprocesses images to 512x512 - larger images provide no benefit
+- Last updated: 2026-05-07 (Image preprocessing preview complete)

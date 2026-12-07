@@ -2,22 +2,43 @@
 
 # Development
 dev:
-    @echo "Starting development servers..."
-    just backend-dev & just frontend-dev
+    #!/usr/bin/env bash
+    trap 'kill $(jobs -p) 2>/dev/null' EXIT
+    echo "Starting development servers..."
+    just backend-dev &
+    just frontend-dev &
+    wait
 
 backend-dev:
-    cd backend && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+    cd backend && uv run --extra ml uvicorn app.main:app --reload --reload-dir app --host 0.0.0.0 --port 8000
 
 frontend-dev:
     cd frontend && npm run dev
 
 # Setup
 setup:
-    cd backend && uv sync
+    cd backend && uv sync --extra ml
     cd frontend && npm install
 
-setup-ml:
-    cd backend && uv sync --extra ml
+# Clone Hunyuan3D repo (one-time setup)
+setup-hunyuan:
+    #!/usr/bin/env bash
+    set -e
+    echo "Setting up Hunyuan3D-2.1..."
+    if [ ! -d "backend/vendor/Hunyuan3D-2.1" ]; then
+        echo "Cloning Hunyuan3D-2.1 repository..."
+        git clone --depth 1 https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1.git backend/vendor/Hunyuan3D-2.1
+    else
+        echo "Hunyuan3D-2.1 already cloned"
+    fi
+    echo "✓ Hunyuan3D-2.1 setup complete (using project deps, not vendor requirements.txt)"
+
+# Download ML models (core + configured image models from .env)
+download-models:
+    cd backend && uv run --extra ml python scripts/download_models.py
+
+# Full setup including Hunyuan3D
+setup-all: setup setup-hunyuan download-models
 
 # Docker
 build:
@@ -43,10 +64,10 @@ logs-frontend:
 
 # Testing
 test:
-    cd backend && uv run pytest
+    cd backend && uv run --extra ml pytest
 
 test-watch:
-    cd backend && uv run pytest --watch
+    cd backend && uv run --extra ml pytest --watch
 
 lint:
     cd backend && uv run ruff check .

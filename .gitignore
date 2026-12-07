@@ -3,6 +3,7 @@ node_modules/
 .venv/
 __pycache__/
 *.pyc
+backend/vendor/
 
 # Build outputs
 dist/
@@ -42,3 +43,4 @@ htmlcov/
 # Misc
 *.bak
 *.tmp
+.history

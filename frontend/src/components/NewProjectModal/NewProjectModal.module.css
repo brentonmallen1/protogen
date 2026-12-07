@@ -1,55 +1,64 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.7);
+  background-color: rgba(18, 17, 15, 0.85);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 100;
   padding: var(--spacing-xl);
+  animation: fadeIn var(--transition-fast) ease;
 }
 
 .modal {
   width: 100%;
-  max-width: 500px;
+  max-width: 480px;
   background-color: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
   max-height: 90vh;
   overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: scaleIn var(--transition-base) ease;
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-lg);
-  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .header h2 {
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
 .closeBtn {
   background: none;
   border: none;
-  color: var(--color-text-secondary);
-  font-size: 1.5rem;
-  line-height: 1;
-  padding: 0;
+  color: var(--color-text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .closeBtn:hover {
   color: var(--color-text);
+  background-color: var(--color-bg-tertiary);
 }
 
 .form {
-  padding: var(--spacing-lg);
+  padding: var(--spacing-xl);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-lg);
 }
 
 .field {
@@ -60,42 +69,56 @@
 
 .field label {
   font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-text-secondary);
 }
 
 .field input,
 .field textarea {
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: var(--spacing-md);
   background-color: var(--color-bg-tertiary);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   color: var(--color-text);
   resize: vertical;
+  min-height: 48px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--color-text-muted);
 }
 
 .field input:focus,
 .field textarea:focus {
-  outline: none;
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-muted);
 }
 
 .dropzone {
   padding: var(--spacing-xl);
   border: 2px dashed var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   text-align: center;
   color: var(--color-text-secondary);
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition: all var(--transition-fast);
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .dropzone:hover {
   border-color: var(--color-text-muted);
+  background-color: var(--color-bg-tertiary);
 }
 
 .dropzoneActive {
   border-color: var(--color-primary);
-  background-color: rgba(99, 102, 241, 0.1);
+  background-color: var(--color-primary-muted);
+  color: var(--color-primary);
 }
 
 .fileList {
@@ -109,10 +132,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
   background-color: var(--color-bg-tertiary);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font-size: 0.875rem;
+  animation: slideUp var(--transition-fast) ease;
 }
 
 .fileItem span {
@@ -125,56 +149,90 @@
   background: none;
   border: none;
   color: var(--color-text-muted);
-  font-size: 1.25rem;
-  line-height: 1;
-  padding: 0 var(--spacing-xs);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
 .removeBtn:hover {
   color: var(--color-error);
+  background-color: var(--color-error-muted);
 }
 
 .error {
   color: var(--color-error);
   font-size: 0.875rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-error-muted);
+  border-radius: var(--radius-md);
+  animation: slideUp var(--transition-fast) ease;
 }
 
 .actions {
   display: flex;
   justify-content: flex-end;
   gap: var(--spacing-sm);
-  margin-top: var(--spacing-md);
+  margin-top: var(--spacing-sm);
 }
 
 .cancelBtn {
   padding: var(--spacing-sm) var(--spacing-lg);
   background: none;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   color: var(--color-text-secondary);
+  font-weight: 500;
+  min-height: 44px;
 }
 
 .cancelBtn:hover:not(:disabled) {
-  border-color: var(--color-text-secondary);
+  border-color: var(--color-text-muted);
   color: var(--color-text);
+  background-color: var(--color-bg-tertiary);
 }
 
 .submitBtn {
   padding: var(--spacing-sm) var(--spacing-lg);
-  background-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
   border: none;
-  border-radius: var(--radius-sm);
-  color: white;
-  font-weight: 500;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-weight: 600;
+  min-height: 44px;
 }
 
 .submitBtn:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  transform: translateY(-1px);
 }
 
 .submitBtn:disabled,
 .cancelBtn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: var(--spacing-md);
+  }
+
+  .modal {
+    max-height: 95vh;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancelBtn,
+  .submitBtn {
+    width: 100%;
+    justify-content: center;
+  }
 }

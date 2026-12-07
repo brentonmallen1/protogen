@@ -1,5 +1,5 @@
 .container {
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
@@ -7,31 +7,44 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-2xl);
+  animation: slideUp var(--transition-base) ease;
 }
 
 .header h1 {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
 }
 
 .newBtn {
   padding: var(--spacing-sm) var(--spacing-lg);
-  background-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
   border: none;
-  border-radius: var(--radius-sm);
-  color: white;
-  font-weight: 500;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
 }
 
 .newBtn:hover {
-  background-color: var(--color-primary-hover);
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.newBtn:active {
+  transform: translateY(0);
 }
 
 .loading {
   text-align: center;
   color: var(--color-text-secondary);
-  padding: var(--spacing-xl);
+  padding: var(--spacing-2xl);
+  animation: fadeIn var(--transition-base) ease;
 }
 
 .empty {
@@ -39,30 +52,66 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-lg);
-  padding: var(--spacing-xl) * 2;
-  color: var(--color-text-secondary);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  animation: slideUp var(--transition-slow) ease;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--spacing-lg);
+.emptyIcon {
+  width: 80px;
+  height: 80px;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.emptyDesc {
+  color: var(--color-text-secondary);
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--spacing-lg);
   padding: var(--spacing-lg);
   background-color: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-lg);
   color: var(--color-text);
-  transition: border-color 0.2s;
+  transition: all var(--transition-fast);
+  animation: slideUp var(--transition-base) ease backwards;
 }
+
+.card:nth-child(1) { animation-delay: 0ms; }
+.card:nth-child(2) { animation-delay: 50ms; }
+.card:nth-child(3) { animation-delay: 100ms; }
+.card:nth-child(4) { animation-delay: 150ms; }
+.card:nth-child(5) { animation-delay: 200ms; }
 
 .card:hover {
   border-color: var(--color-primary);
-  color: var(--color-text);
+  background-color: var(--color-bg-tertiary);
+  transform: translateX(4px);
 }
 
 .cardIcon {
@@ -71,22 +120,26 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  background-color: var(--color-bg-tertiary);
+  background: linear-gradient(135deg, var(--color-primary-muted), rgba(94, 129, 172, 0.1));
   border-radius: var(--radius-md);
   color: var(--color-primary);
-  margin-bottom: var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.cardContent {
+  min-width: 0;
 }
 
 .cardTitle {
+  font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;
-  margin-bottom: var(--spacing-xs);
+  margin-bottom: 2px;
 }
 
 .cardDesc {
   color: var(--color-text-secondary);
   font-size: 0.875rem;
-  margin-bottom: var(--spacing-md);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -94,14 +147,49 @@
 
 .cardMeta {
   display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+  flex-shrink: 0;
+}
+
+.cardStats {
+  display: flex;
   gap: var(--spacing-md);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
-  margin-top: auto;
+}
+
+.cardStats span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .cardTime {
   font-size: 0.75rem;
   color: var(--color-text-muted);
-  margin-top: var(--spacing-sm);
+}
+
+@media (max-width: 640px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-md);
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .cardIcon {
+    display: none;
+  }
+
+  .cardMeta {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
 }

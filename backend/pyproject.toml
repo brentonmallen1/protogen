@@ -16,17 +16,26 @@ dependencies = [
     "websockets>=12.0",
     "aiofiles>=24.1.0",
     "pillow>=10.0.0",
+    "timm>=1.0.26",
+    "fast-simplification>=0.1.13",
 ]
 
 [project.optional-dependencies]
 ml = [
     "torch>=2.2.0",
-    "transformers>=4.40.0",
+    "torchvision>=0.17.0",
+    "transformers>=4.46.0",
+    "safetensors>=0.4.0",
+    "einops>=0.8.0",
+    "omegaconf>=2.3.0",
+    "scipy>=1.14.0",
+    "opencv-python>=4.10.0",
     "diffusers>=0.28.0",
     "huggingface-hub>=0.23.0",
     "accelerate>=0.30.0",
-    "rembg>=2.0.50",
+    "rembg[cpu]>=2.0.50",
     "trimesh>=4.0.0",
+    "rtree>=1.0.0",
     "pymeshlab>=2023.12",
     "numpy>=1.26.0",
 ]

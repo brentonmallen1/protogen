@@ -19,7 +19,7 @@ Path(test_data_dir, "images").mkdir(parents=True, exist_ok=True)
 Path(test_data_dir, "meshes").mkdir(parents=True, exist_ok=True)
 
 from app.database import Base, get_db, engine as app_engine
-from app.models import Project, Image, Mesh, MeshVersion, MeshSource, Preset, Job  # noqa: F401
+from app.models import Project, Image, Mesh, MeshVersion, Preset, Job  # noqa: F401
 from app.main import app
 
 

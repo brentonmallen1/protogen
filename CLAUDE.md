@@ -13,7 +13,7 @@ just dev
 
 # Or run separately
 just backend-dev  # http://localhost:8000
-just frontend-dev # http://localhost:5173
+just frontend-dev # http://localhost:5180
 ```
 
 ## Project Structure
@@ -105,3 +105,25 @@ just db-reset     # Delete and recreate database
 - **Prod:** Unraid + NVIDIA 4060 Ti 16GB (CUDA)
 
 Both supported via PyTorch device detection. Set `DEVICE=auto` to auto-detect.
+
+## Design Context
+
+### Users
+Hobbyist makers and general users converting images to printable 3D models. Creative people who want to turn ideas into physical objects without deep CAD expertise. Sessions involve iteration — uploading, tweaking, regenerating until meshes are printable.
+
+### Brand Personality
+**Tone:** Creative & playful — inspiring and approachable, not intimidating.
+**3-word personality:** Inventive, approachable, satisfying.
+
+### Aesthetic Direction
+Approachable creative tool — playful design app meets focused maker utility. Dark mode default should feel warm/inviting, not cold/technical.
+
+**Anti-references:** Generic AI aesthetics (gradients, glassmorphism), cold CAD software, overly minimal.
+**References:** Figma, Spline, Shapr3D — tools that balance function with personality.
+
+### Design Principles
+1. **Show, don't overwhelm** — The 3D mesh is the star
+2. **Make iteration feel light** — Regenerating should feel effortless
+3. **Celebrate success** — Acknowledge when things work well
+4. **Trust through transparency** — Show state clearly (progress, validation)
+5. **Accessible by default** — Good contrast, keyboard nav, semantic HTML

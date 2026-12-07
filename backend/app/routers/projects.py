@@ -21,6 +21,7 @@ class ProjectCreate(BaseModel):
 class ProjectUpdate(BaseModel):
     name: str | None = None
     description: str | None = None
+    image_prompt: str | None = None
 
 
 class ImageResponse(BaseModel):
@@ -31,14 +32,17 @@ class ImageResponse(BaseModel):
     file_path: str
     mask_path: str | None
     prompt: str | None
+    generation_params: dict | None
     is_selected: bool
     created_at: datetime
+    mesh_count: int = 0
 
 
 class MeshResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    image_id: int
     preset_id: int | None
     file_path: str
     validation_result: dict | None
@@ -52,6 +56,7 @@ class ProjectResponse(BaseModel):
     id: int
     name: str
     description: str | None
+    image_prompt: str | None
     created_at: datetime
     updated_at: datetime
     image_count: int = 0
@@ -78,6 +83,7 @@ async def list_projects(
                 id=project.id,
                 name=project.name,
                 description=project.description,
+                image_prompt=project.image_prompt,
                 created_at=project.created_at,
                 updated_at=project.updated_at,
                 image_count=len(project.images),
@@ -102,10 +108,26 @@ async def create_project(
         id=project.id,
         name=project.name,
         description=project.description,
+        image_prompt=project.image_prompt,
         created_at=project.created_at,
         updated_at=project.updated_at,
         image_count=0,
         mesh_count=0,
+    )
+
+
+def image_to_response(img: Image) -> ImageResponse:
+    """Convert Image model to response with mesh_count."""
+    return ImageResponse(
+        id=img.id,
+        type=img.type,
+        file_path=img.file_path,
+        mask_path=img.mask_path,
+        prompt=img.prompt,
+        generation_params=img.generation_params,
+        is_selected=img.is_selected,
+        created_at=img.created_at,
+        mesh_count=len(img.meshes),
     )
 
 
@@ -118,7 +140,11 @@ async def get_project(
     stmt = (
         select(Project)
         .where(Project.id == project_id)
-        .options(selectinload(Project.images), selectinload(Project.meshes))
+        .options(
+            selectinload(Project.images).selectinload(Image.meshes),
+            selectinload(Project.meshes),
+        )
+        .execution_options(populate_existing=True)
     )
     project = db.scalar(stmt)
 
@@ -132,11 +158,12 @@ async def get_project(
         id=project.id,
         name=project.name,
         description=project.description,
+        image_prompt=project.image_prompt,
         created_at=project.created_at,
         updated_at=project.updated_at,
         image_count=len(project.images),
         mesh_count=len(project.meshes),
-        images=[ImageResponse.model_validate(img) for img in project.images],
+        images=[image_to_response(img) for img in project.images],
         meshes=[MeshResponse.model_validate(mesh) for mesh in project.meshes],
     )
 
@@ -160,6 +187,8 @@ async def update_project(
         project.name = data.name
     if data.description is not None:
         project.description = data.description
+    if data.image_prompt is not None:
+        project.image_prompt = data.image_prompt if data.image_prompt else None
 
     db.commit()
     db.refresh(project)
@@ -168,6 +197,7 @@ async def update_project(
         id=project.id,
         name=project.name,
         description=project.description,
+        image_prompt=project.image_prompt,
         created_at=project.created_at,
         updated_at=project.updated_at,
         image_count=len(project.images),

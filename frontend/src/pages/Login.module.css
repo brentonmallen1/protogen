@@ -4,35 +4,55 @@
   justify-content: center;
   min-height: 100vh;
   padding: var(--spacing-xl);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--color-primary-muted) 0%, transparent 50%),
+    var(--color-bg);
 }
 
 .card {
   width: 100%;
   max-width: 400px;
-  padding: var(--spacing-xl);
+  padding: var(--spacing-2xl);
   background-color: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  animation: scaleIn var(--transition-slow) ease;
 }
 
 .title {
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
   font-weight: 700;
   text-align: center;
-  letter-spacing: 0.1em;
+  color: var(--color-primary);
   margin-bottom: var(--spacing-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.title::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
+  border-radius: 2px;
+  transform: rotate(45deg);
 }
 
 .subtitle {
   text-align: center;
   color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-2xl);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-lg);
 }
 
 .field {
@@ -43,38 +63,67 @@
 
 .field label {
   font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-text-secondary);
 }
 
 .field input {
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: var(--spacing-md);
   background-color: var(--color-bg-tertiary);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   color: var(--color-text);
+  min-height: 48px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.field input:hover {
+  border-color: var(--color-text-muted);
 }
 
 .field input:focus {
-  outline: none;
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-muted);
 }
 
 .error {
   color: var(--color-error);
   font-size: 0.875rem;
   text-align: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-error-muted);
+  border-radius: var(--radius-md);
+  animation: slideUp var(--transition-fast) ease;
 }
 
 .submitBtn {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background-color: var(--color-primary);
+  padding: var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
   border: none;
-  border-radius: var(--radius-sm);
-  color: white;
-  font-weight: 500;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 1rem;
   margin-top: var(--spacing-sm);
+  min-height: 48px;
 }
 
 .submitBtn:hover {
-  background-color: var(--color-primary-hover);
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: var(--spacing-md);
+  }
+
+  .card {
+    padding: var(--spacing-xl);
+  }
 }

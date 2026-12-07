@@ -1,7 +1,8 @@
 .layout {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .header {
@@ -10,18 +11,37 @@
   justify-content: space-between;
   padding: var(--spacing-md) var(--spacing-xl);
   background-color: var(--color-bg-secondary);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border-subtle);
+  animation: fadeIn var(--transition-base) ease;
 }
 
 .logo {
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-text);
-  letter-spacing: 0.1em;
+  color: var(--color-primary);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.logo::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
+  border-radius: 2px;
+  transform: rotate(45deg);
 }
 
 .logo:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-hover);
+}
+
+.logo:hover::before {
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
 }
 
 .nav {
@@ -32,26 +52,49 @@
 
 .nav a {
   color: var(--color-text-secondary);
+  font-weight: 500;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
 }
 
 .nav a:hover {
   color: var(--color-text);
+  background-color: var(--color-bg-tertiary);
 }
 
 .logoutBtn {
   background: none;
   border: 1px solid var(--color-border);
   color: var(--color-text-secondary);
-  padding: var(--spacing-xs) var(--spacing-md);
-  border-radius: var(--radius-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  min-height: 44px;
 }
 
 .logoutBtn:hover {
-  border-color: var(--color-text-secondary);
+  border-color: var(--color-text-muted);
   color: var(--color-text);
+  background-color: var(--color-bg-tertiary);
 }
 
 .main {
   flex: 1;
-  padding: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  overflow: auto;
+  min-height: 0;
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .main {
+    padding: var(--spacing-md);
+  }
+
+  .nav {
+    gap: var(--spacing-sm);
+  }
 }
